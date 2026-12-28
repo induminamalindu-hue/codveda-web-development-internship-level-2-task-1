@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Field Notes — Responsive Flexbox &amp; Grid Journal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Flexbox Header -->
+  <header class="site-header">
+    <div class="container header-flex">
+      <a href="#top" class="brand">
+        <span class="brand-badge">L2</span>
+        <span class="brand-name">Field Notes</span>
+      </a>
+
+      <nav class="nav-flex" id="primary-nav" aria-label="Primary">
+        <a href="#featured">Featured</a>
+        <a href="#journal">Journal</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#newsletter" class="nav-cta">Subscribe</a>
+      </nav>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Toggle navigation"
+      >
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top" class="container page-shell">
+    <!-- Asymmetric CSS Grid Hero -->
+    <section id="featured" class="hero-grid" aria-label="Featured Story">
+      <article class="hero-lead">
+        <div class="tag-row">
+          <span class="tag">Engineering</span>
+          <span class="meta-dot">&bull;</span>
+          <span class="meta-text">6 min read</span>
+        </div>
+        <h1>Designing resilient layouts with two-dimensional grids and one-dimensional flow.</h1>
+        <p class="excerpt">
+          A practical breakdown of when to reach for CSS Grid versus Flexbox across editorial pages,
+          dashboards, and fluid mobile views without relying on heavy frameworks.
+        </p>
+        <div class="author-bar">
+          <div class="avatar" aria-hidden="true">MI</div>
+          <div>
+            <p class="author-name">Malindu Indumina</p>
+            <p class="author-role">Matara, Sri Lanka &bull; Issue 04</p>
+          </div>
+        </div>
+      </article>
+
+      <aside class="hero-side">
+        <div class="side-card">
+          <span class="kicker">Layout Breakdown</span>
+          <h2>Flexbox vs. Grid</h2>
+          <ul class="spec-list">
+            <li><strong>Flexbox:</strong> Header alignment, toolbars, pill rows, card footers.</li>
+            <li><strong>CSS Grid:</strong> Editorial hero, sidebar shell, multi-span photo gallery.</li>
+            <li><strong>Fluidity:</strong> <code>clamp()</code>, <code>minmax()</code>, and clean breakpoints.</li>
+          </ul>
+        </div>
+        <div class="side-stat-flex">
+          <div class="mini-stat">
+            <span class="num">3</span>
+            <span class="lbl">Breakpoints</span>
+          </div>
+          <div class="mini-stat">
+            <span class="num">0</span>
+            <span class="lbl">Frameworks</span>
+          </div>
+          <div class="mini-stat">
+            <span class="num">100%</span>
+            <span class="lbl">Fluid CSS</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Main Blog Grid + Sticky Sidebar -->
+    <section id="journal" class="content-layout">
+      <div class="articles-column">
+        <!-- Flexbox Toolbar -->
+        <div class="toolbar-flex">
+          <div>
+            <span class="kicker">Archive</span>
+            <h2>Latest Dispatches</h2>
+          </div>
+          <div class="filter-flex" role="group" aria-label="Filter articles">
+            <button class="filter-pill is-active" type="button" data-filter="all">All</button>
+            <button class="filter-pill" type="button" data-filter="css">CSS Layout</button>
+            <button class="filter-pill" type="button" data-filter="ux">Performance</button>
+            <button class="filter-pill" type="button" data-filter="systems">Systems</button>
+          </div>
+        </div>
+
+        <!-- Auto-Fit CSS Grid -->
+        <div class="blog-grid">
+          <article class="post-card" data-category="css">
+            <div class="post-top">
+              <span class="tag soft">CSS Layout</span>
+              <span class="meta-text">01</span>
+            </div>
+            <h3>Building card rows that align without fixed heights</h3>
+            <p>Combining <code>display: flex; flex-direction: column</code> with <code>margin-top: auto</code> keeps card actions pinned neatly across uneven text lengths.</p>
+            <div class="post-foot">
+              <span>5 min read</span>
+              <a href="#gallery">Inspect &rarr;</a>
+            </div>
+          </article>
+
+          <article class="post-card" data-category="ux">
+            <div class="post-top">
+              <span class="tag soft">Performance</span>
+              <span class="meta-text">02</span>
+            </div>
+            <h3>Reducing layout shift with intrinsic aspect ratios</h3>
+            <p>Using <code>aspect-ratio</code> on media frames reserves exact vertical space before images finish decoding on slower mobile networks.</p>
+            <div class="post-foot">
+              <span>4 min read</span>
+              <a href="#gallery">Inspect &rarr;</a>
+            </div>
+          </article>
+
+          <article class="post-card" data-category="systems">
+            <div class="post-top">
+              <span class="tag soft">Systems</span>
+              <span class="meta-text">03</span>
+            </div>
+            <h3>Design tokens with native custom properties</h3>
+            <p>Centralizing spacing, ink contrast, and radii inside <code>:root</code> keeps multi-section pages consistent and quick to theme.</p>
+            <div class="post-foot">
+              <span>7 min read</span>
+              <a href="#gallery">Inspect &rarr;</a>
+            </div>
+          </article>
+
+          <article class="post-card" data-category="css">
+            <div class="post-top">
+              <span class="tag soft">CSS Layout</span>
+              <span class="meta-text">04</span>
+            </div>
+            <h3>Asymmetric editorial grids that collapse gracefully</h3>
+            <p>Spanning featured tiles across 12 columns on desktop and resetting to a single-column flow on phones keeps hierarchy intact.</p>
+            <div class="post-foot">
+              <span>6 min read</span>
+              <a href="#gallery">Inspect &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <div class="sidebar-box">
+          <span class="kicker">Breakpoints</span>
+          <h3>Viewport Matrix</h3>
+          <div class="bp-list">
+            <div class="bp-row">
+              <span>Desktop</span>
+              <code>&gt; 1024px</code>
+            </div>
+            <div class="bp-row">
+              <span>Tablet</span>
+              <code>768px &ndash; 1024px</code>
+            </div>
+            <div class="bp-row">
+              <span>Mobile</span>
+              <code>&le; 640px</code>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-box accent-box" id="newsletter">
+          <span class="kicker">Briefing</span>
+          <h3>Weekly CSS notes</h3>
+          <p>Short layout patterns, zero fluff. Tested across desktop and mobile.</p>
+          <form class="sub-form" id="sub-form">
+            <label class="sr-only" for="sub-email">Email address</label>
+            <input id="sub-email" type="email" placeholder="you@domain.com" required>
+            <button type="submit">Join</button>
+          </form>
+          <p class="sub-status" id="sub-status" role="status" aria-live="polite"></p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 12-Column Responsive Photo Gallery Grid -->
+    <section id="gallery" class="gallery-section">
+      <div class="toolbar-flex">
+        <div>
+          <span class="kicker">Visual Grid</span>
+          <h2>Coastal &amp; Architecture Frames</h2>
+        </div>
+        <span class="meta-text">12-column CSS Grid &bull; adaptive spans</span>
+      </div>
+
+      <div class="photo-grid">
+        <figure class="photo-tile tile-wide">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80" alt="Calm ocean shoreline at golden hour" loading="lazy">
+          <figcaption>Southern Coast Horizon &mdash; <span>Span 7</span></figcaption>
+        </figure>
+
+        <figure class="photo-tile tile-narrow">
+          <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80" alt="Minimal architectural interior with warm sunlight" loading="lazy">
+          <figcaption>Minimal Interior &mdash; <span>Span 5</span></figcaption>
+        </figure>
+
+        <figure class="photo-tile tile-third">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="Clean modern workspace desk" loading="lazy">
+          <figcaption>Studio Grid &mdash; <span>Span 4</span></figcaption>
+        </figure>
+
+        <figure class="photo-tile tile-third">
+          <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" alt="Mountain valley reflected in water" loading="lazy">
+          <figcaption>Quiet Valley &mdash; <span>Span 4</span></figcaption>
+        </figure>
+
+        <figure class="photo-tile tile-third">
+          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80" alt="Geometric glass skyscraper facade" loading="lazy">
+          <figcaption>Glass Geometry &mdash; <span>Span 4</span></figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <!-- Flexbox Footer -->
+  <footer class="site-footer">
+    <div class="container footer-flex">
+      <p><strong>Field Notes</strong> &bull; Codveda Technologies Level 2 Task 1</p>
+      <p>Built with semantic HTML5, CSS Flexbox &amp; Grid &bull; Malindu Indumina</p>
+    </div>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
